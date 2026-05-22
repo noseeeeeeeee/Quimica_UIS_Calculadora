@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Química UIS — Calculadora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon-wrap">
+        <i class="fa-solid fa-flask-vial"></i>
+      </div>
+      <h1>Química<br>UIS</h1>
+      <span>Calculadora</span>
+    </div>
+
+    <div class="nav-section-label">CÁLCULOS</div>
+    <button class="nav-btn activo" onclick="mostrar('molaridad', this)">
+      <i class="fa-solid fa-vial"></i> <span>Molaridad</span>
+    </button>
+    <button class="nav-btn" onclick="mostrar('molalidad', this)">
+      <i class="fa-solid fa-weight-scale"></i> <span>Molalidad</span>
+    </button>
+    <button class="nav-btn" onclick="mostrar('fracciones', this)">
+      <i class="fa-solid fa-chart-pie"></i> <span>Fracciones / Presiones</span>
+    </button>
+    <button class="nav-btn" onclick="mostrar('gas', this)">
+      <i class="fa-solid fa-wind"></i> <span>Gases</span>
+    </button>
+    <button class="nav-btn" onclick="mostrar('conversor', this)">
+      <i class="fa-solid fa-right-left"></i> <span>Conversor</span>
+    </button>
+
+    <div class="nav-section-label">REFERENCIA</div>
+    <button class="nav-btn" onclick="mostrar('tabla', this)">
+      <i class="fa-solid fa-table-cells"></i> <span>Tabla Periódica</span>
+    </button>
+
+    <div class="nav-section-label">EVALUAR</div>
+    <button class="nav-btn nav-btn-quiz" onclick="mostrar('cuestionario', this)">
+      <i class="fa-solid fa-brain"></i> <span>Cuestionario</span>
+      <span class="nav-badge">15</span>
+    </button>
+
+    <div class="nav-section-label">EQUIPO</div>
+    <button class="nav-btn nav-btn-contacto" onclick="abrirContacto()">
+      <i class="fa-solid fa-envelope-open-text"></i> <span>Contáctanos</span>
+    </button>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+
+    <!-- MOLARIDAD -->
+    <div id="molaridad" class="contenedor">
+      <h1><i class="fa-solid fa-vial"></i> Calculadora de Molaridad</h1>
+      <div class="formula-tag">M = mol / L</div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoMolaridad" onchange="actualizarInputsMolaridad()">
+        <option value="molaridad">Molaridad (M)</option>
+        <option value="moles">Moles (mol)</option>
+        <option value="volumen">Volumen (L)</option>
+      </select>
+
+      <div id="molar_moles">
+        <label><i class="fa-solid fa-circle-dot"></i> Moles (mol):</label>
+        <input type="number" id="moles" min="0">
+      </div>
+      <div id="molar_volumen">
+        <label><i class="fa-solid fa-flask"></i> Volumen (L):</label>
+        <input type="number" id="volumen" min="0">
+      </div>
+      <div id="molar_molaridad">
+        <label><i class="fa-solid fa-m"></i> Molaridad (mol/L):</label>
+        <input type="number" id="molaridadVal" min="0">
+      </div>
+
+      <button class="btn-calcular" onclick="calcularMolaridad()">
+        <i class="fa-solid fa-calculator"></i> Calcular
+      </button>
+      <div class="resultado" id="resultadoMolaridad"></div>
+      <div class="paso-a-paso" id="pasosMolaridad"></div>
+    </div>
+
+    <!-- MOLALIDAD -->
+    <div id="molalidad" class="contenedor oculto">
+      <h1><i class="fa-solid fa-weight-scale"></i> Calculadora de Molalidad</h1>
+      <div class="formula-tag">m = mol / kg(solvente)</div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoMolalidad" onchange="actualizarInputsMolalidad()">
+        <option value="molalidad">Molalidad (m)</option>
+        <option value="moles">Moles (mol)</option>
+        <option value="kg">Masa solvente (kg)</option>
+      </select>
+
+      <div id="molal_moles">
+        <label><i class="fa-solid fa-circle-dot"></i> Moles de soluto (mol):</label>
+        <input type="number" id="molesMolal" min="0">
+      </div>
+      <div id="molal_kg">
+        <label><i class="fa-solid fa-weight-hanging"></i> Masa del solvente (kg):</label>
+        <input type="number" id="kgSolvente" min="0">
+      </div>
+      <div id="molal_molalidad">
+        <label><i class="fa-solid fa-m"></i> Molalidad (mol/kg):</label>
+        <input type="number" id="molalidadVal" min="0">
+      </div>
+
+      <button class="btn-calcular" onclick="calcularMolalidad()">
+        <i class="fa-solid fa-calculator"></i> Calcular
+      </button>
+      <div class="resultado" id="resultadoMolalidad"></div>
+      <div class="paso-a-paso" id="pasosMolalidad"></div>
+    </div>
+
+    <!-- FRACCIONES MOLARES Y PRESIONES -->
+    <div id="fracciones" class="contenedor oculto">
+      <h1><i class="fa-solid fa-chart-pie"></i> Fracciones Molares y Presiones</h1>
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-percent"></i> Fracción Molar — Xᵢ = nᵢ / nₜₒₜₐₗ
+      </div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoFraccion" onchange="actualizarInputsFraccion()">
+        <option value="fraccion">Fracción molar (X)</option>
+        <option value="ni">Moles del componente (nᵢ)</option>
+        <option value="ntotal">Moles totales (nₜ)</option>
+      </select>
+
+      <div id="frac_ni">
+        <label><i class="fa-solid fa-circle-dot"></i> Moles del componente (nᵢ):</label>
+        <input type="number" id="fracNi" min="0">
+      </div>
+      <div id="frac_ntotal">
+        <label><i class="fa-solid fa-sigma"></i> Moles totales (nₜ):</label>
+        <input type="number" id="fracNtotal" min="0">
+      </div>
+      <div id="frac_fraccion">
+        <label><i class="fa-solid fa-percent"></i> Fracción molar (X):</label>
+        <input type="number" id="fracX" min="0" max="1" step="any">
+      </div>
+
+      <button class="btn-calcular" onclick="calcularFraccionMolar()">
+        <i class="fa-solid fa-calculator"></i> Calcular Fracción Molar
+      </button>
+      <div class="resultado" id="resultadoFraccion"></div>
+      <div class="paso-a-paso" id="pasosFraccion"></div>
+
+      <hr class="divisor">
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-gauge"></i> Presión Parcial — Pᵢ = Xᵢ · Pₜₒₜₐₗ
+      </div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoParcial" onchange="actualizarInputsParcial()">
+        <option value="parcial">Presión parcial (Pᵢ)</option>
+        <option value="xparcial">Fracción molar (Xᵢ)</option>
+        <option value="ptotal_parcial">Presión total (Pₜ)</option>
+      </select>
+
+      <div id="parc_xi">
+        <label><i class="fa-solid fa-percent"></i> Fracción molar (Xᵢ):</label>
+        <input type="number" id="parcXi" min="0" max="1" step="any">
+      </div>
+      <div id="parc_ptotal">
+        <label><i class="fa-solid fa-gauge-high"></i> Presión total (Pₜ) en atm:</label>
+        <input type="number" id="parcPtotal" min="0">
+      </div>
+      <div id="parc_pi">
+        <label><i class="fa-solid fa-gauge"></i> Presión parcial (Pᵢ) en atm:</label>
+        <input type="number" id="parcPi" min="0">
+      </div>
+
+      <button class="btn-calcular" onclick="calcularPresionParcial()">
+        <i class="fa-solid fa-calculator"></i> Calcular Presión Parcial
+      </button>
+      <div class="resultado" id="resultadoParcial"></div>
+      <div class="paso-a-paso" id="pasosParcial"></div>
+
+      <hr class="divisor">
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-layer-group"></i> Ley de Dalton — Pₜ = ΣPᵢ
+      </div>
+
+      <p class="info-text">Ingrese las presiones parciales de cada componente (una por línea o separadas por comas):</p>
+
+      <label><i class="fa-solid fa-list-ol"></i> Presiones parciales (atm):</label>
+      <textarea id="presionesLista" rows="4" placeholder="Ej: 0.3, 0.5, 0.2"></textarea>
+
+      <button class="btn-calcular" onclick="calcularPresionTotal()">
+        <i class="fa-solid fa-calculator"></i> Calcular Presión Total
+      </button>
+      <div class="resultado" id="resultadoDalton"></div>
+      <div class="paso-a-paso" id="pasosDalton"></div>
+    </div>
+
+    <!-- GASES -->
+    <div id="gas" class="contenedor oculto">
+      <h1><i class="fa-solid fa-wind"></i> Gases Ideales</h1>
+      <div class="formula-tag">R = 0.082 atm·L/mol·K</div>
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-atom"></i> Ecuación General — PV = nRT
+      </div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoGas" onchange="actualizarInputsGas()">
+        <option value="presion">Presión (P)</option>
+        <option value="volumen">Volumen (V)</option>
+        <option value="moles">Moles (n)</option>
+        <option value="temperatura">Temperatura (T)</option>
+      </select>
+
+      <div id="grupoP"><label><i class="fa-solid fa-gauge"></i> Presión (atm):</label><input type="number" id="pGas" min="0"></div>
+      <div id="grupoV"><label><i class="fa-solid fa-cube"></i> Volumen (L):</label><input type="number" id="vGas" min="0"></div>
+      <div id="grupoN"><label><i class="fa-solid fa-circle-dot"></i> Moles (mol):</label><input type="number" id="nGas" min="0"></div>
+      <div id="grupoT"><label><i class="fa-solid fa-temperature-high"></i> Temperatura (K):</label><input type="number" id="tGas" min="0"></div>
+
+      <button class="btn-calcular" onclick="calcularGasIdeal()">
+        <i class="fa-solid fa-calculator"></i> Calcular
+      </button>
+      <div class="resultado" id="resultadoGas"></div>
+      <div class="paso-a-paso" id="pasosGas"></div>
+
+      <hr class="divisor">
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-compress"></i> Ley de Boyle — P₁V₁ = P₂V₂
+      </div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoBoyle" onchange="actualizarInputsBoyle()">
+        <option value="p1">Calcular P₁</option>
+        <option value="v1">Calcular V₁</option>
+        <option value="p2">Calcular P₂</option>
+        <option value="v2">Calcular V₂</option>
+      </select>
+
+      <div id="boyle_p1"><label><i class="fa-solid fa-gauge"></i> P₁ (atm):</label><input type="number" id="p1" min="0"></div>
+      <div id="boyle_v1"><label><i class="fa-solid fa-cube"></i> V₁ (L):</label><input type="number" id="v1" min="0"></div>
+      <div id="boyle_p2"><label><i class="fa-solid fa-gauge"></i> P₂ (atm):</label><input type="number" id="p2" min="0"></div>
+      <div id="boyle_v2"><label><i class="fa-solid fa-cube"></i> V₂ (L):</label><input type="number" id="v2" min="0"></div>
+
+      <button class="btn-calcular" onclick="calcularBoyle()">
+        <i class="fa-solid fa-calculator"></i> Calcular Boyle
+      </button>
+      <div class="resultado" id="resultadoBoyle"></div>
+      <div class="paso-a-paso" id="pasosBoyle"></div>
+
+      <hr class="divisor">
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-temperature-half"></i> Ley de Charles — V₁/T₁ = V₂/T₂
+      </div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoCharles" onchange="actualizarInputsCharles()">
+        <option value="v1">Calcular V₁</option>
+        <option value="t1">Calcular T₁</option>
+        <option value="v2">Calcular V₂</option>
+        <option value="t2">Calcular T₂</option>
+      </select>
+
+      <div id="charles_v1"><label><i class="fa-solid fa-cube"></i> V₁ (L):</label><input type="number" id="charlesV1" min="0"></div>
+      <div id="charles_t1"><label><i class="fa-solid fa-temperature-high"></i> T₁ (K):</label><input type="number" id="charlesT1" min="0"></div>
+      <div id="charles_v2"><label><i class="fa-solid fa-cube"></i> V₂ (L):</label><input type="number" id="charlesV2" min="0"></div>
+      <div id="charles_t2"><label><i class="fa-solid fa-temperature-high"></i> T₂ (K):</label><input type="number" id="charlesT2" min="0"></div>
+
+      <button class="btn-calcular" onclick="calcularCharles()">
+        <i class="fa-solid fa-calculator"></i> Calcular Charles
+      </button>
+      <div class="resultado" id="resultadoCharles"></div>
+      <div class="paso-a-paso" id="pasosCharles"></div>
+
+      <hr class="divisor">
+
+      <div class="seccion-titulo">
+        <i class="fa-solid fa-gauge-high"></i> Ley de Gay-Lussac — P₁/T₁ = P₂/T₂
+      </div>
+
+      <label><i class="fa-solid fa-sliders"></i> ¿Qué desea calcular?</label>
+      <select id="tipoGay" onchange="actualizarInputsGay()">
+        <option value="p1">Calcular P₁</option>
+        <option value="t1">Calcular T₁</option>
+        <option value="p2">Calcular P₂</option>
+        <option value="t2">Calcular T₂</option>
+      </select>
+
+      <div id="gay_p1"><label><i class="fa-solid fa-gauge"></i> P₁ (atm):</label><input type="number" id="gayP1" min="0"></div>
+      <div id="gay_t1"><label><i class="fa-solid fa-temperature-high"></i> T₁ (K):</label><input type="number" id="gayT1" min="0"></div>
+      <div id="gay_p2"><label><i class="fa-solid fa-gauge"></i> P₂ (atm):</label><input type="number" id="gayP2" min="0"></div>
+      <div id="gay_t2"><label><i class="fa-solid fa-temperature-high"></i> T₂ (K):</label><input type="number" id="gayT2" min="0"></div>
+
+      <button class="btn-calcular" onclick="calcularGayLussac()">
+        <i class="fa-solid fa-calculator"></i> Calcular Gay-Lussac
+      </button>
+      <div class="resultado" id="resultadoGay"></div>
+      <div class="paso-a-paso" id="pasosGay"></div>
+    </div>
+
+    <!-- CONVERSOR -->
+    <div id="conversor" class="contenedor oculto">
+      <h1><i class="fa-solid fa-right-left"></i> Conversor de Unidades SI</h1>
+
+      <div class="conv-tabs">
+        <button class="conv-tab activo-tab" onclick="cambiarTabConversor('temperatura', this)">
+          <i class="fa-solid fa-temperature-half"></i> Temperatura
+        </button>
+        <button class="conv-tab" onclick="cambiarTabConversor('volumen', this)">
+          <i class="fa-solid fa-flask"></i> Volumen
+        </button>
+        <button class="conv-tab" onclick="cambiarTabConversor('masa', this)">
+          <i class="fa-solid fa-weight-hanging"></i> Masa
+        </button>
+        <button class="conv-tab" onclick="cambiarTabConversor('presion', this)">
+          <i class="fa-solid fa-gauge"></i> Presión
+        </button>
+      </div>
+
+      <!-- PANEL TEMPERATURA -->
+      <div id="conv-temperatura" class="conv-panel">
+        <div class="seccion-titulo">
+          <i class="fa-solid fa-temperature-half"></i> Conversión de Temperatura
+        </div>
+        <label><i class="fa-solid fa-sliders"></i> Tipo de conversión:</label>
+        <select id="tipoTemp">
+          <option value="ck">°C → K</option>
+          <option value="kc">K → °C</option>
+          <option value="cf">°C → °F</option>
+          <option value="fc">°F → °C</option>
+          <option value="kf">K → °F</option>
+          <option value="fk">°F → K</option>
+        </select>
+        <label><i class="fa-solid fa-keyboard"></i> Valor a convertir:</label>
+        <input type="number" id="valorTemp" step="any">
+        <button class="btn-calcular" onclick="convertirTemperatura()">
+          <i class="fa-solid fa-arrows-rotate"></i> Convertir
+        </button>
+        <div class="resultado" id="resultadoTemp"></div>
+        <div class="paso-a-paso" id="pasosTemp"></div>
+      </div>
+
+      <!-- PANEL VOLUMEN -->
+      <div id="conv-volumen" class="conv-panel oculto">
+        <div class="seccion-titulo">
+          <i class="fa-solid fa-flask"></i> Conversión de Volumen
+        </div>
+        <p class="info-text">Unidades disponibles: litro (L), mililitro (mL), metro cúbico (m³), centímetro cúbico (cm³), galón (gal), onza fluida (fl oz).</p>
+        <label><i class="fa-solid fa-sliders"></i> Tipo de conversión:</label>
+        <select id="tipoVol">
+          <option value="L_mL">L → mL</option>
+          <option value="mL_L">mL → L</option>
+          <option value="L_m3">L → m³</option>
+          <option value="m3_L">m³ → L</option>
+          <option value="L_cm3">L → cm³</option>
+          <option value="cm3_L">cm³ → L</option>
+          <option value="L_gal">L → galón (gal)</option>
+          <option value="gal_L">galón (gal) → L</option>
+          <option value="L_floz">L → onza fluida (fl oz)</option>
+          <option value="floz_L">onza fluida (fl oz) → L</option>
+          <option value="m3_cm3">m³ → cm³</option>
+          <option value="cm3_m3">cm³ → m³</option>
+        </select>
+        <label><i class="fa-solid fa-keyboard"></i> Valor a convertir:</label>
+        <input type="number" id="valorVol" step="any" min="0">
+        <button class="btn-calcular" onclick="convertirVolumen()">
+          <i class="fa-solid fa-arrows-rotate"></i> Convertir
+        </button>
+        <div class="resultado" id="resultadoVol"></div>
+        <div class="paso-a-paso" id="pasosVol"></div>
+      </div>
+
+      <!-- PANEL MASA -->
+      <div id="conv-masa" class="conv-panel oculto">
+        <div class="seccion-titulo">
+          <i class="fa-solid fa-weight-hanging"></i> Conversión de Masa
+        </div>
+        <p class="info-text">Unidades disponibles: kilogramo (kg), gramo (g), miligramo (mg), microgramo (μg), tonelada métrica (t), libra (lb), onza (oz).</p>
+        <label><i class="fa-solid fa-sliders"></i> Tipo de conversión:</label>
+        <select id="tipoMasa">
+          <option value="kg_g">kg → g</option>
+          <option value="g_kg">g → kg</option>
+          <option value="g_mg">g → mg</option>
+          <option value="mg_g">mg → g</option>
+          <option value="mg_ug">mg → μg</option>
+          <option value="ug_mg">μg → mg</option>
+          <option value="kg_t">kg → tonelada (t)</option>
+          <option value="t_kg">tonelada (t) → kg</option>
+          <option value="kg_lb">kg → libra (lb)</option>
+          <option value="lb_kg">libra (lb) → kg</option>
+          <option value="g_oz">g → onza (oz)</option>
+          <option value="oz_g">onza (oz) → g</option>
+        </select>
+        <label><i class="fa-solid fa-keyboard"></i> Valor a convertir:</label>
+        <input type="number" id="valorMasa" step="any" min="0">
+        <button class="btn-calcular" onclick="convertirMasa()">
+          <i class="fa-solid fa-arrows-rotate"></i> Convertir
+        </button>
+        <div class="resultado" id="resultadoMasa"></div>
+        <div class="paso-a-paso" id="pasosMasa"></div>
+      </div>
+
+      <!-- PANEL PRESIÓN -->
+      <div id="conv-presion" class="conv-panel oculto">
+        <div class="seccion-titulo">
+          <i class="fa-solid fa-gauge"></i> Conversión de Presión
+        </div>
+        <p class="info-text">Unidades disponibles: atmósfera (atm), pascal (Pa), kilopascal (kPa), bar, milibar (mbar), mmHg (Torr), psi.</p>
+        <label><i class="fa-solid fa-sliders"></i> Tipo de conversión:</label>
+        <select id="tipoPresion">
+          <option value="atm_Pa">atm → Pa</option>
+          <option value="Pa_atm">Pa → atm</option>
+          <option value="atm_kPa">atm → kPa</option>
+          <option value="kPa_atm">kPa → atm</option>
+          <option value="atm_bar">atm → bar</option>
+          <option value="bar_atm">bar → atm</option>
+          <option value="atm_mmHg">atm → mmHg (Torr)</option>
+          <option value="mmHg_atm">mmHg (Torr) → atm</option>
+          <option value="atm_psi">atm → psi</option>
+          <option value="psi_atm">psi → atm</option>
+          <option value="Pa_kPa">Pa → kPa</option>
+          <option value="kPa_Pa">kPa → Pa</option>
+          <option value="bar_kPa">bar → kPa</option>
+          <option value="kPa_bar">kPa → bar</option>
+          <option value="Pa_mbar">Pa → mbar</option>
+          <option value="mbar_Pa">mbar → Pa</option>
+        </select>
+        <label><i class="fa-solid fa-keyboard"></i> Valor a convertir:</label>
+        <input type="number" id="valorPresion" step="any" min="0">
+        <button class="btn-calcular" onclick="convertirPresion()">
+          <i class="fa-solid fa-arrows-rotate"></i> Convertir
+        </button>
+        <div class="resultado" id="resultadoPresion"></div>
+        <div class="paso-a-paso" id="pasosPresion"></div>
+      </div>
+
+    </div>
+
+    <!-- TABLA PERIÓDICA -->
+    <div id="tabla" class="contenedor oculto tabla-contenedor">
+      <h1><i class="fa-solid fa-table-cells"></i> Tabla Periódica de los Elementos</h1>
+
+      <div class="tp-search-row">
+        <input type="text" id="searchEl" placeholder="Buscar por símbolo o nombre..." oninput="filterElements()">
+        <div class="tp-legend" id="tpLegend"></div>
+      </div>
+
+      <div class="table-scroll">
+        <div id="ptable" class="ptable"></div>
+        <div style="display:flex; gap:4px; margin-top:10px; align-items:center;">
+          <div class="series-label">Lantánidos</div>
+          <div id="lanthanides" style="display:flex; gap:2px; flex-wrap:wrap;"></div>
+        </div>
+        <div style="display:flex; gap:4px; margin-top:4px; align-items:center;">
+          <div class="series-label">Actínidos</div>
+          <div id="actinides" style="display:flex; gap:2px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <div id="elementModal" class="el-modal-overlay" style="display:none;" onclick="closeElementModal(event)">
+        <div class="el-modal" id="elementModalContent"></div>
+      </div>
+    </div>
+
+    <!-- CUESTIONARIO -->
+    <div id="cuestionario" class="contenedor oculto">
+      <h1><i class="fa-solid fa-brain"></i> Cuestionario de Química</h1>
+
+      <div id="quiz-inicio">
+        <div class="quiz-intro-card">
+          <div class="quiz-intro-icon">
+            <i class="fa-solid fa-flask-vial"></i>
+          </div>
+          <h2 class="quiz-intro-title">¡Pon a prueba tu conocimiento!</h2>
+          <p class="quiz-intro-desc">
+            En este apartado podrás evaluar tu comprensión de los distintos temas que encontrarás en nuestra página web.
+            El cuestionario contiene <strong>15 preguntas</strong> de opción múltiple que abarcan molaridad, molalidad,
+            fracciones molares, presiones parciales, gases ideales, leyes de gases y conversión de temperaturas.
+          </p>
+          <div class="quiz-intro-stats">
+            <div class="quiz-stat">
+              <i class="fa-solid fa-list-check"></i>
+              <span>15 preguntas</span>
+            </div>
+            <div class="quiz-stat">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Navegación libre</span>
+            </div>
+            <div class="quiz-stat">
+              <i class="fa-solid fa-chart-bar"></i>
+              <span>Resultado detallado</span>
+            </div>
+          </div>
+          <button class="btn-calcular btn-quiz-start" onclick="iniciarQuiz()">
+            <i class="fa-solid fa-play"></i> Comenzar Cuestionario
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-preguntas" style="display:none;">
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-info">
+            <span id="quiz-progreso-texto">Pregunta 1 de 15</span>
+            <span id="quiz-respondidas-texto">0 respondidas</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-num" id="quiz-num">01</div>
+          <p class="quiz-enunciado" id="quiz-enunciado"></p>
+          <div class="quiz-opciones" id="quiz-opciones"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-quiz-nav" id="btn-anterior" onclick="quizAnterior()" disabled>
+            <i class="fa-solid fa-arrow-left"></i> Anterior
+          </button>
+          <div class="quiz-dots" id="quiz-dots"></div>
+          <button class="btn-quiz-nav" id="btn-siguiente" onclick="quizSiguiente()" disabled>
+            Siguiente <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <button class="btn-calcular btn-quiz-terminar" id="btn-terminar" style="display:none;" onclick="terminarQuiz()">
+          <i class="fa-solid fa-flag-checkered"></i> Ver Resultados
+        </button>
+      </div>
+
+      <div id="quiz-resultados" style="display:none;">
+        <div class="quiz-resultado-header">
+          <div class="quiz-score-circle" id="quiz-score-circle">
+            <div class="quiz-score-num" id="quiz-score-num">—</div>
+            <div class="quiz-score-label">de 15</div>
+          </div>
+          <div class="quiz-resultado-msg" id="quiz-resultado-msg"></div>
+        </div>
+
+        <div class="quiz-resultado-detalle" id="quiz-resultado-detalle"></div>
+
+        <button class="btn-calcular btn-quiz-reiniciar" onclick="reiniciarQuiz()">
+          <i class="fa-solid fa-rotate-right"></i> Intentar de nuevo
+        </button>
+      </div>
+    </div>
+
+  </div><!-- fin .contenido -->
+</div>
+
+<!-- ══════════════════════════════
+     MODAL CONTACTO
+══════════════════════════════ -->
+<div id="contactoModal" class="contacto-overlay" style="display:none;" onclick="cerrarContacto(event)">
+  <div class="contacto-modal">
+
+    <button class="contacto-close" onclick="cerrarContacto()">✕</button>
+
+    <!-- ENCABEZADO -->
+    <div class="contacto-header">
+      <div class="contacto-header-icon">
+        <i class="fa-solid fa-flask-vial"></i>
+      </div>
+      <div>
+        <h2 class="contacto-titulo">¡Contáctanos!</h2>
+        <p class="contacto-subtitulo">Ingeniería Química — Química I</p>
+      </div>
+    </div>
+
+    <!-- BADGE UIS -->
+    <div class="contacto-uis-badge">
+      <i class="fa-solid fa-building-columns"></i>
+      <div>
+        <span class="contacto-uis-nombre">Universidad Industrial de Santander</span>
+        <span class="contacto-uis-sede">Sede Barbosa · Santander, Colombia</span>
+      </div>
+    </div>
+
+    
+
+    <!-- TARJETAS DE AUTORES -->
+    <div class="contacto-grid">
+
+      <div class="contacto-card">
+        <div class="contacto-avatar">WB</div>
+        <div class="contacto-info">
+          <span class="contacto-nombre">William Andrés Ballesteros Castañeda</span>
+          <span class="contacto-carrera"><i class="fa-solid fa-atom"></i> Ing. Química</span>
+          <a class="contacto-correo" href="mailto:william2265073@correo.uis.edu.co">
+            <i class="fa-solid fa-envelope"></i> william2265073@correo.uis.edu.co
+          </a>
+        </div>
+      </div>
+
+      <div class="contacto-card">
+        <div class="contacto-avatar">MC</div>
+        <div class="contacto-info">
+          <span class="contacto-nombre">Miguel Ángel Castañeda Bautista</span>
+          <span class="contacto-carrera"><i class="fa-solid fa-atom"></i> Ing. Química</span>
+          <a class="contacto-correo" href="mailto:miguel2265116@correo.uis.edu.co">
+            <i class="fa-solid fa-envelope"></i> miguel2265116@correo.uis.edu.co
+          </a>
+        </div>
+      </div>
+
+      <div class="contacto-card">
+        <div class="contacto-avatar">JB</div>
+        <div class="contacto-info">
+          <span class="contacto-nombre">John Wilson Beltrán Salazar</span>
+          <span class="contacto-carrera"><i class="fa-solid fa-atom"></i> Ing. Química</span>
+          
+          <a class="contacto-correo" href="mailto:jhon2265071@correo.uis.edu.co">
+            <i class="fa-solid fa-envelope"></i> jhon2265071@correo.uis.edu.co
+          </a>
+        </div>
+      </div>
+
+      <div class="contacto-card">
+        <div class="contacto-avatar">SG</div>
+        <div class="contacto-info">
+          <span class="contacto-nombre">Samuel David Gueva Mesa</span>
+          <span class="contacto-carrera"><i class="fa-solid fa-atom"></i> Ing. Química</span>
+          <a class="contacto-correo" href="mailto:samuel2265129@correo.uis.edu.co">
+            <i class="fa-solid fa-envelope"></i> samuel2265129@correo.uis.edu.co
+          </a>
+        </div>
+      </div>
+
+    </div><!-- fin contacto-grid -->
+
+    <p class="contacto-footer-note">
+      <i class="fa-solid fa-circle-info"></i>
+      Usa el correo institucional <strong>@correo.uis.edu.co</strong> para una respuesta más rápida.
+    </p>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
